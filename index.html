@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Margarita Naryzhnyaya — Portfolio</title>
+    <!-- link previews (LinkedIn, Slack, WhatsApp…) and search results -->
+    <meta
+      name="description"
+      content="AI engineer taking machine learning out of the notebook and into things you can see and hear."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://puma1208.github.io/" />
+    <meta property="og:title" content="Margarita Naryzhnyaya — Portfolio" />
+    <meta
+      property="og:description"
+      content="AI engineer taking machine learning out of the notebook and into things you can see and hear."
+    />
+    <meta
+      property="og:image"
+      content="https://puma1208.github.io/images/preview.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #1b1d24;
+        --surface: #23262f;
+        --text: #e6e8ef;
+        --muted: #868b9b;
+        --faint: #4d5160;
+        --line: rgba(255, 255, 255, 0.09);
+        --accent: #ccdcf7; /* your periwinkle */
+        --accent-2: #8d98c1; /* lavender, used sparingly */
+        --sans: "IBM Plex Sans", system-ui, sans-serif;
+        --mono: "IBM Plex Mono", ui-monospace, monospace;
+        --serif: "Newsreader", Georgia, serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        position: relative;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      /* soft static glow at the top of the page */
+      body::before {
+        content: "";
+        position: absolute;
+        top: -35vh;
+        right: -25vw;
+        width: 90vw;
+        height: 90vh;
+        z-index: -1;
+        pointer-events: none;
+        background: radial-gradient(
+          closest-side,
+          rgba(204, 220, 247, 0.09),
+          transparent
+        );
+      }
+      /* fine film grain */
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        pointer-events: none;
+        opacity: 0.045;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      ul {
+        list-style: none;
+      }
+      ::selection {
+        background: var(--accent);
+        color: var(--bg);
+      }
+
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 32px;
+      }
+      .mono {
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .faint {
+        color: var(--faint);
+      }
+
+      /* underline on hover */
+      .u {
+        background: linear-gradient(currentColor, currentColor) 0 100%/0 1px
+          no-repeat;
+      }
+      .u:hover {
+        background-size: 100% 1px;
+      }
+
+      /* ---------- top bar ---------- */
+      .top {
+        display: grid;
+        grid-template-columns: 1fr auto; /* name on the left, links on the right */
+        align-items: center;
+        padding: 26px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .top nav {
+        display: flex;
+        gap: 28px;
+        justify-self: end;
+      }
+      .top nav a {
+        color: var(--muted);
+      }
+      .top nav a:hover {
+        color: var(--text);
+      }
+
+      /* ---------- hero ---------- */
+      .hero {
+        position: relative;
+        min-height: 84vh;
+        padding-top: 10vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .eyebrow {
+        margin-bottom: 34px;
+      }
+      h1 {
+        font-weight: 300;
+        font-size: clamp(40px, 6.2vw, 90px);
+        line-height: 1.05;
+        letter-spacing: -0.035em;
+        max-width: 17ch;
+      }
+      h1 em,
+      .big em {
+        font-family: var(--serif);
+        font-style: italic;
+        font-weight: 300;
+        color: var(--accent);
+        letter-spacing: -0.02em;
+      }
+      /* `backticks` in the statement: styled like inline code */
+      h1 code {
+        font-family: var(--mono);
+        font-weight: 400;
+        font-size: 0.82em; /* code letters are wider, so slightly smaller */
+        letter-spacing: -0.02em;
+        color: var(--accent);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 0.12em;
+        padding: 0 0.18em;
+        white-space: nowrap; /* keep "Hello World" on one line */
+      }
+
+      /* ---------- hero photo: duotone + "face detected" box ---------- */
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr minmax(240px, 340px);
+        gap: 56px;
+        align-items: center; /* text sits level with the middle of the photo */
+      }
+      .portrait {
+        --duo-lo: #1d1f26; /* duotone shadows: darker than the page */
+        --duo-hi: #bcd0ff; /* duotone highlights: light blue */
+        margin: 0;
+      }
+      .frame {
+        position: relative;
+        aspect-ratio: 4 / 5; /* crops the landscape photo to a portrait */
+        border-radius: 3px;
+        overflow: hidden;
+        isolation: isolate;
+        box-shadow: 0 30px 60px -30px rgba(15, 16, 24, 0.6);
+      }
+      .frame img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 8% 50%; /* you're on the left of the original */
+      }
+      /* duotone: a grey photo multiplied onto the highlight colour,
+         then the blacks lifted to the shadow colour */
+      .duo {
+        position: absolute;
+        inset: 0;
+        background: var(--duo-hi);
+        isolation: isolate;
+      }
+      .duo img {
+        filter: grayscale(1) contrast(1.15) brightness(1.05);
+        mix-blend-mode: multiply;
+      }
+      .duo::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--duo-lo);
+        mix-blend-mode: lighten;
+      }
+      /* a full-colour copy on top, shown on hover */
+      .frame .color {
+        opacity: 0;
+      }
+      .portrait:hover .color {
+        opacity: 1;
+      }
+      /* detection box: four corner brackets drawn with gradients */
+      .box {
+        --c: #fff;
+        --l: 14px; /* bracket length */
+        --t: 1.5px; /* bracket thickness */
+        position: absolute;
+        left: 33%;
+        top: 40%;
+        width: 30%;
+        height: 24%;
+        background:
+          linear-gradient(var(--c) 0 0) top left / var(--l) var(--t),
+          linear-gradient(var(--c) 0 0) top left / var(--t) var(--l),
+          linear-gradient(var(--c) 0 0) top right / var(--l) var(--t),
+          linear-gradient(var(--c) 0 0) top right / var(--t) var(--l),
+          linear-gradient(var(--c) 0 0) bottom left / var(--l) var(--t),
+          linear-gradient(var(--c) 0 0) bottom left / var(--t) var(--l),
+          linear-gradient(var(--c) 0 0) bottom right / var(--l) var(--t),
+          linear-gradient(var(--c) 0 0) bottom right / var(--t) var(--l);
+        background-repeat: no-repeat;
+        outline: 1px solid rgba(255, 255, 255, 0.22);
+        filter: drop-shadow(0 0 1px rgba(20, 22, 30, 0.7));
+        pointer-events: none;
+      }
+      .tag {
+        position: absolute;
+        left: -1px;
+        bottom: calc(100% + 6px);
+        padding: 2px 7px;
+        border-radius: 2px;
+        background: var(--accent);
+        color: white;
+        opacity: 0.65;
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+      }
+      .portrait figcaption {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 12px;
+      }
+
+      .meta {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border-top: 1px solid var(--line);
+        margin-top: 12vh;
+      }
+      .meta > div {
+        padding: 18px 20px 22px 0;
+      }
+      .meta .k {
+        display: block;
+        margin-bottom: 6px;
+      }
+      .meta .v {
+        font-size: 15px;
+      }
+      .dot {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #b8ecd6;
+        margin-right: 9px;
+        transform: translateY(-2px);
+      }
+
+      /* ---------- sections ---------- */
+      section {
+        padding-top: 150px;
+      }
+      .sec-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      /* project index */
+      .row {
+        display: grid;
+        grid-template-columns: 64px 1fr 180px 72px 24px;
+        gap: 16px;
+        align-items: baseline;
+        padding: 28px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .row h3 {
+        font-weight: 400;
+        font-size: clamp(22px, 2.6vw, 34px);
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+      .row .desc {
+        display: block;
+        color: var(--muted);
+        font-size: 15px;
+        margin-top: 6px;
+        max-width: 52ch;
+      }
+      .row .arr {
+        justify-self: end;
+        color: var(--muted);
+      }
+      .row:hover .arr {
+        color: var(--accent);
+      }
+      /* project image: hidden until you hover the row, then shown at the mouse */
+      .row .thumb {
+        display: none;
+        position: fixed;
+        left: var(--mx, 0px); /* mouse position, set by the script */
+        top: var(--my, 0px);
+        width: 260px; /* if you change this, update W in the script too */
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 3px;
+        box-shadow: 0 20px 40px -20px rgba(10, 12, 20, 0.7);
+        z-index: 10;
+        pointer-events: none;
+      }
+      /* only on screens with a mouse and enough room */
+      @media (hover: hover) and (min-width: 861px) {
+        .row:hover .thumb {
+          display: block;
+        }
+      }
+
+      /* about */
+      .lead {
+        margin-top: 48px; /* no left offset, no max-width: full width */
+        font-family: var(
+          --sans
+        ); /* same font as "Hello World" in the headline */
+        font-weight: 300;
+        letter-spacing: -0.01em; /* slightly tight, like the headline */
+        font-size: clamp(16px, 1.5vw, 20px);
+        line-height: 1.6;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: 1fr; /* Experience now spans the full width */
+        gap: 40px;
+        margin-top: 100px;
+      }
+      .cols .k {
+        margin-bottom: 14px;
+      }
+      .exp li {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 16px;
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+      }
+      .exp li:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+
+      /* contact */
+      .big {
+        margin-top: 48px;
+        font-weight: 300;
+        font-size: clamp(34px, 4.8vw, 66px);
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        max-width: 20ch;
+      }
+      .medium {
+        margin-top: 48px;
+        font-weight: 100;
+        font-size: clamp(22px, 4.8vw, 30px);
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        max-width: 90%; /* spans most of the width */
+      }
+      .socials {
+        display: flex;
+        gap: 28px;
+        flex-wrap: wrap;
+        margin-top: 56px;
+      }
+      .socials a {
+        color: var(--muted);
+      }
+      .socials a:hover {
+        color: var(--text);
+      }
+      /* ---------- gallery ---------- */
+      .gallery {
+        margin-top: 64px;
+        border-top: 1px solid var(--line);
+      }
+      .gal-cat {
+        border-bottom: 1px solid var(--line);
+      }
+      /* each category is a <details>: clicking the summary opens it */
+      .gal-cat summary {
+        display: grid;
+        grid-template-columns: 64px 1fr auto 24px;
+        gap: 16px;
+        align-items: baseline;
+        padding: 28px 0;
+        cursor: pointer;
+        list-style: none; /* hide the default ▸ triangle */
+      }
+      .gal-cat summary::-webkit-details-marker {
+        display: none; /* same, for Safari */
+      }
+      .gal-cat summary h3 {
+        font-weight: 400;
+        font-size: clamp(22px, 2.6vw, 34px);
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+      .gal-cat .tog {
+        justify-self: end;
+        color: var(--muted);
+        font-size: 22px;
+        line-height: 1;
+      }
+      .gal-cat .tog::before {
+        content: "+";
+      }
+      .gal-cat[open] .tog::before {
+        content: "−";
+      }
+      .gal-cat summary:hover .tog,
+      .gal-cat summary:hover > :first-child {
+        color: var(--accent);
+      }
+      summary:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+      /* rows of equal height; each file keeps its own shape, so vertical
+         files stay vertical and nothing is cropped */
+      .gal-grid {
+        --row-h: clamp(200px, 26vw, 340px); /* height of each row */
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        padding-bottom: 40px;
+      }
+      .gal-grid.video {
+        --row-h: clamp(240px, 32vw, 420px); /* videos get taller rows */
+      }
+      .gal-item {
+        margin: 0;
+      }
+      .gal-item img,
+      .gal-item video {
+        display: block;
+        height: var(--row-h);
+        width: auto; /* width follows the file's proportions */
+        max-width: 100%;
+        object-fit: contain; /* never squash or crop */
+        border-radius: 3px;
+        background: var(--surface);
+      }
+      .gal-item img {
+        cursor: zoom-in;
+      }
+      .gal-item video {
+        background: #000;
+      }
+      .gal-item figcaption {
+        margin-top: 8px;
+        width: 0; /* the caption never makes the item wider than its image */
+        min-width: 100%;
+      }
+      /* full-size image viewer */
+      .lightbox {
+        margin: auto;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        overflow: visible;
+      }
+      .lightbox::backdrop {
+        background: rgba(20, 22, 28, 0.9);
+      }
+      .lightbox img {
+        display: block;
+        max-width: 92vw;
+        max-height: 84vh;
+        border-radius: 3px;
+      }
+      .lightbox .bar {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 10px;
+      }
+      .lightbox button {
+        background: none;
+        border: 0;
+        color: var(--muted);
+        cursor: pointer;
+      }
+      .lightbox button:hover {
+        color: var(--accent);
+      }
+
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 150px;
+        padding: 24px 0 34px;
+        border-top: 1px solid var(--line);
+      }
+      footer a:hover {
+        color: var(--text);
+      }
+
+      /* responsive */
+      @media (max-width: 860px) {
+        .wrap {
+          padding: 0 20px;
+        }
+        .top nav {
+          gap: 18px;
+        }
+        .hero {
+          min-height: auto;
+          padding-top: 10vh;
+        }
+        /* on phones the photo stacks under the headline */
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 48px;
+        }
+        .portrait {
+          max-width: 340px;
+        }
+        .meta {
+          grid-template-columns: 1fr 1fr;
+        }
+        .row {
+          grid-template-columns: 34px 1fr 20px;
+        }
+        .row .cat,
+        .row .yr {
+          display: none;
+        }
+        .cols {
+          grid-template-columns: 1fr;
+          margin-top: 64px;
+        }
+        section {
+          padding-top: 110px;
+        }
+        .gal-cat summary {
+          grid-template-columns: 34px 1fr auto 20px;
+        }
+        /* on phones each file takes the full width, at its own proportions */
+        .gal-item {
+          width: 100%;
+        }
+        .gal-item img,
+        .gal-item video {
+          width: 100%;
+          height: auto;
+        }
+      }
+      /* ===== SLATE GREY + BLUE PALETTE ===== */
+      :root {
+        --bg: #1c1c1f; /* deep slate grey, tinted towards blue */
+        /*--bg: #24272f;  deep slate grey, tinted towards blue */
+        --surface: #2e323c;
+        --text: #eef0f8;
+        --muted: #a4a9be;
+        --faint: #737993;
+        --line: rgba(138, 180, 255, 0.14); /* lines carry a hint of the blue */
+        --accent: #8ab4ff; /* clear sky blue */
+        --accent-2: #c3b1ff; /* lavender */
+      }
+      body::before {
+        background: radial-gradient(
+          closest-side,
+          rgba(138, 180, 255, 0.16),
+          transparent
+        );
+      }
+      /* small accent moments on interaction */
+      .top nav a:hover {
+        color: var(--accent);
+      }
+      .row:hover > :first-child {
+        color: var(--accent);
+      }
+      a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+        border-radius: 2px;
+      }
+      body::after {
+        opacity: 0.03; /* lighter grain on the grey */
+      }
+      .dot {
+        background: #c8f0dc;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <a href="#top" id="brand"></a>
+        <nav class="mono">
+          <a href="#about">About</a><a href="#work">Work</a
+          ><a href="#gallery">Gallery</a>
+        </nav>
+      </header>
+
+      <div class="hero" id="top">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow mono muted" id="eyebrow"></p>
+            <h1 id="statement"></h1>
+          </div>
+
+          <figure class="portrait">
+            <div class="frame">
+              <div class="duo">
+                <img
+                  src="images/MargaritaPic.jpg"
+                  alt="Portrait of Margarita Naryzhnyaya"
+                />
+              </div>
+              <img
+                class="color"
+                src="images/MargaritaPic.jpg"
+                alt=""
+                aria-hidden="true"
+              />
+              <span class="box"><span class="tag">margarita 0.99</span></span>
+            </div>
+            <figcaption class="mono muted">
+              <span>🍸</span>
+              <span>M A R G A R I T A</span>
+              <span class="faint">🍕</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="meta" id="meta"></div>
+      </div>
+
+      <section id="about">
+        <div class="sec-head"><span class="mono">1 About</span></div>
+        <p class="lead" id="about-text"></p>
+        <div class="cols">
+          <div>
+            <p class="mono faint k">Experience</p>
+            <ul class="exp" id="exp"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="work">
+        <div class="sec-head">
+          <span class="mono">2 Selected work</span>
+          <span class="mono muted" id="range"></span>
+        </div>
+        <div class="list" id="list"></div>
+      </section>
+
+      <section id="gallery">
+        <div class="sec-head"><span class="mono">3 Gallery</span></div>
+        <p class="medium">
+          A collection of projects I worked on in Blender.
+        </p>
+        <div class="gallery" id="gallery-list"></div>
+        <ul class="socials mono" id="socials"></ul>
+      </section>
+
+      <footer class="mono muted">
+        <span id="copy"></span>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </div>
+
+    <!-- full-size image viewer for the gallery (closes with Esc, ✕ or a click outside) -->
+    <dialog class="lightbox" id="lightbox">
+      <img id="lightbox-img" alt="" />
+      <div class="bar mono">
+        <span class="muted" id="lightbox-cap"></span>
+        <form method="dialog"><button class="mono">Close ✕</button></form>
+      </div>
+    </dialog>
+
+    <script>
+      /* =====================================================
+   EDIT EVERYTHING HERE — this is your content
+   ===================================================== */
+      const CONFIG = {
+        name: "Margarita Naryzhnyaya",
+        // *stars* = italic blue accent, `backticks` = looks like code
+        statement: "`Hello World`, Margarita here",
+        // statement: "Product designer making *calm*, considered digital things.",
+        location: "Liège",
+        currently: "Freelance",
+        focus: "ML for audio, video & 3D",
+        available: true,
+        availableText: "Open to new roles",
+        socials: [
+          {
+            label: "LinkedIn",
+            url: "https://www.linkedin.com/in/margarita-naryzhnyaya/",
+          },
+          { label: "GitHub", url: "https://github.com/Puma1208" },
+          { label: "Instagram", url: "https://instagram.com/margarita_n1208" },
+        ],
+        projects: [
+          // image: shown while hovering the project, e.g. "images/wordle.png" (leave "" for none)
+          {
+            title:
+              "Enhance Musical Practice through Musical Audio-to-Score Alignment",
+            desc: "A pipeline that locates the current position in a music score from a musician's playing his intstrument, using a cross-modal recurrent network, tested it in conditions close to real practice.",
+            category: "ML | DL | Computer Vision",
+            year: "2023-2024",
+            link: "https://github.com/Puma1208/thesis-audio-sheet-retrieval",
+            image: "images/alignment.png",
+          },
+          {
+            title:
+              "Robotic Grasping through Object Localisation and Surface-Based Matching",
+            desc: "A pipeline that locates objects in 3D point clouds and generates poses for a robot gripper to pick them up within CoRoSect, an EU project automating insect farms. My surface-aligned pose-sampling strategy significantly raised grasp-quality scores.",
+            category: "Robotic Grasping | Computer Vision",
+            year: "2023",
+            link: "https://github.com/Puma1208/LoCoMo",
+            image: "images/robotic grasping.svg",
+          },
+          {
+            title:
+              "Improve Offline Adaptation of General Video Game Playing Agents",
+            desc: "A game-playing agent that learns from past games to tune itself for new game settings. The adapted agent won more games than the baseline and finished some games faster.",
+            category: "ML | Game Playing | General AI",
+            year: "2022",
+            link: "https://github.com/Puma1208/GVGP",
+            image: "images/pong GVGP.png",
+          },
+        ],
+        about:
+          "I'm an AI engineer who likes taking machine learning out of the notebook and into things you can see and hear. I've worked on both ends of that: in a high-stakes setting, pseudonymising sensitive patient data as a data scientist at a hospital, and in a creative one, with a thesis on aligning musical scores with audio recordings. On the side, I make 3D scenes in Blender and motion edits in After Effects, and animating by hand is what sparked my current project: a genetic algorithm that explores combinations of motion and graphics a designer wouldn't think to try, starting with lyric animations. I want to keep building where AI meets video, audio and live media. ",
+        experience: [
+          {
+            role: "Freelance IT & Software Consultant",
+            company: "Self-employed",
+            years: "2026 — Now",
+          },
+          {
+            role: "Data Scientist",
+            company: "Groupe Santé CHC",
+            years: "2023 — 2025",
+          },
+          {
+            role: "Research Intern, Robotic Grasping",
+            company: "Maastricht University",
+            years: "2023",
+          },
+        ],
+        // gallery: a web page can't read a folder by itself, so list each file here.
+        // type "image" = clickable stills, type "video" = videos with play controls
+        gallery: [
+          {
+            title: "Blender renders",
+            type: "image",
+            folder: "blender/img/",
+            items: [
+              { file: "IsometricRoom.png", title: "Isometric room" },
+              // { file: "Result.png", title: "Isometric scene I" },
+              { file: "Result2.png", title: "Isometric scene II" },
+              // { file: "Result3.png", title: "Isometric scene III" },
+              { file: "FireFlower.png", title: "Fire flower" },
+              { file: "Glass.png", title: "Glass" },
+              { file: "DACS_keyboard.png", title: "DACS keyboard" },
+              { file: "Movies.jpg", title: "Movies" },
+              // { file: "Movies2.png", title: "Movies II" },
+              { file: "Тархун.png", title: "Тархун" },
+            ],
+          },
+          {
+            title: "Blender animations",
+            type: "video",
+            folder: "blender/videos/",
+            items: [
+              {
+                file: "1FinalAnimation0001-0300.mp4",
+                title: "Final animation",
+              },
+              { file: "0001-0120.mp4", title: "Animation I" },
+            ],
+          },
+        ],
+      };
+      /* ===================================================== */
+
+      const $ = (id) => document.getElementById(id);
+      const pad = (n) => String(n).padStart(2, "0");
+      const year = new Date().getFullYear();
+
+      document.title = `${CONFIG.name} — Portfolio`;
+      $("brand").textContent = CONFIG.name;
+      $("eyebrow").textContent = `Portfolio — ${year}`;
+      $("statement").innerHTML = CONFIG.statement
+        .replace(/`(.+?)`/g, "<code>$1</code>")
+        .replace(/\*(.+?)\*/g, "<em>$1</em>");
+      $("meta").innerHTML = [
+        ["Based in", CONFIG.location],
+        ["Currently", CONFIG.currently],
+        ["Focus", CONFIG.focus],
+        [
+          "Status",
+          CONFIG.available
+            ? `<span class="dot"></span>${CONFIG.availableText}`
+            : "Not taking projects",
+        ],
+      ]
+        .map(
+          ([k, v]) =>
+            `<div><span class="k mono faint">${k}</span><span class="v">${v}</span></div>`,
+        )
+        .join("");
+
+      // projects
+      const years = CONFIG.projects.map((p) => +p.year).filter(Boolean);
+      $("range").textContent = years.length
+        ? `${Math.min(...years)} — ${Math.max(...years)}`
+        : "";
+      $("list").innerHTML = CONFIG.projects
+        .map((p, i) => {
+          const ext =
+            p.link && p.link !== "#" ? ' target="_blank" rel="noopener"' : "";
+          return `<a class="row" href="${p.link || "#"}"${ext}>
+      <span class="mono faint">${pad(i + 1)}</span>
+      <div><h3>${p.title}</h3><span class="desc">${p.desc}</span></div>
+      <span class="cat mono muted">${p.category || ""}</span>
+      <span class="yr mono muted">${p.year || ""}</span>
+      <span class="arr">↗</span>
+      ${p.image ? `<img class="thumb" src="${p.image}" alt="">` : ""}
+    </a>`;
+        })
+        .join("");
+
+      // hover image sits beside the mouse (kept inside the window)
+      const W = 260,
+        H = 195; // image size: .row .thumb width, at 4:3
+      addEventListener("pointermove", (e) => {
+        const x = Math.min(e.clientX + 24, innerWidth - W - 12);
+        const y = Math.max(
+          12,
+          Math.min(e.clientY - H / 2, innerHeight - H - 12),
+        );
+        $("list").style.setProperty("--mx", x + "px");
+        $("list").style.setProperty("--my", y + "px");
+      });
+
+      // about + contact
+      $("about-text").textContent = CONFIG.about;
+      $("exp").innerHTML = CONFIG.experience
+        .map(
+          (e) =>
+            `<li><span>${e.role} <span class="muted">— ${e.company}</span></span><span class="mono muted">${e.years}</span></li>`,
+        )
+        .join("");
+      $("socials").innerHTML = CONFIG.socials
+        .map(
+          (s) =>
+            `<li><a class="u" href="${s.url}" target="_blank" rel="noopener">${s.label}</a></li>`,
+        )
+        .join("");
+      $("copy").textContent = `© ${year} ${CONFIG.name}`;
+
+      // gallery: one openable row per category (only one open at a time)
+      $("gallery-list").innerHTML = CONFIG.gallery
+        .map((g, i) => {
+          const items = g.items
+            .map((it) => {
+              const src = encodeURI(g.folder + it.file); // handles spaces, ' and Cyrillic
+              const media =
+                g.type === "video"
+                  ? `<video src="${src}#t=0.1" controls preload="metadata" playsinline></video>`
+                  : `<img src="${src}" alt="${it.title}" loading="lazy" />`;
+              return `<figure class="gal-item">${media}<figcaption class="mono muted">${it.title}</figcaption></figure>`;
+            })
+            .join("");
+          const count = `${g.items.length} ${g.type === "video" ? "videos" : "images"}`;
+          return `<details class="gal-cat" name="gallery">
+      <summary>
+        <span class="mono faint">${pad(i + 1)}</span>
+        <h3>${g.title}</h3>
+        <span class="mono muted">${count}</span>
+        <span class="tog" aria-hidden="true"></span>
+      </summary>
+      <div class="gal-grid ${g.type}">${items}</div>
+    </details>`;
+        })
+        .join("");
+
+      // click a still to see it full size
+      const lightbox = $("lightbox");
+      $("gallery-list").addEventListener("click", (e) => {
+        const img = e.target.closest(".gal-item img");
+        if (!img) return;
+        $("lightbox-img").src = img.src;
+        $("lightbox-img").alt = img.alt;
+        $("lightbox-cap").textContent = img.alt;
+        lightbox.showModal();
+      });
+      // clicking the dark area around the image closes it
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) lightbox.close();
+      });
+    </script>
+  </body>
+</html>

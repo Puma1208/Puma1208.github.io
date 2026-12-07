@@ -1,0 +1,143 @@
+:root {
+  --amber-frame: #ffb703;
+  --gold: #ffd60a;
+  --school-bus-yellow: #ffc300;
+  --deep-space-blue: #023047;
+  --regal-navy: #003566;
+  --prussian-blue: #001d3d;
+  --ink-black: #000814;
+  --base-font-size: 1rem;
+  --pretty-back: rgb(12, 17, 23);
+  --pretty-light-black: rgb(21, 27, 35);
+  --github-green: rgb(51, 193, 75);
+  --dark-white: rgb(146, 153, 161);
+}
+html {
+  /* background-color: var(--pretty-back); */
+  box-sizing: border-box;
+  height: 100%;
+  width: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+.wrapper {
+  /* background-color: var(--pretty-back); */
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+  color: white;
+  text-align: center;
+}
+body {
+  background-color: var(--pretty-back);
+  color: rgb(235, 235, 235);
+  font-family: "Inter", sans-serif;
+  font-size: var(--base-font-size);
+}
+img {
+  max-width: 100%;
+}
+/* .main-article {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  text-align: center;
+}
+.main-article img {
+  margin: 0 auto;
+  object-fit: cover;
+  object-position: left;
+  width: 400px;
+  height: 400px;
+  overflow: hidden;
+} */
+
+h1 {
+  margin: 5;
+  font-size: calc(var(--base-font-size) * 2.71);
+}
+
+h2 {
+  margin: 0;
+  font-size: calc(var(--base-font-size) * 1.1);
+  text-transform: uppercase;
+}
+/* .intro {
+  background-color: var(--pretty-light-black);
+  margin: 1rem;
+  padding: 3rem;
+  border-radius: 15px;
+  border-width: 1rem;
+  border: var(--dark-whites);
+} */
+p {
+  line-height: 1.2;
+}
+
+.icons {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+  gap: 2rem;
+  list-style-type: none;
+}
+
+.social {
+  /* fill: var(--prussian-blue); */
+  fill: white;
+}
+
+.social:hover {
+  fill: var(--gold);
+  /* fill: var(--github-gren) */
+}
+
+ul svg {
+  width: 60px;
+  height: 60px;
+}
+
+footer {
+  background-color: #001d3d;
+  color: #ffb703;
+}
+@media (min-width: 850px) {
+  :root {
+    --base-font-size: 1.125rem;
+  }
+  .wrapper {
+    padding: 5rem;
+  }
+  h1 {
+    margin-left: -4px;
+  }
+  .main-article {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    text-align: left;
+  }
+  .main-article img {
+    max-height: 400px;
+    margin: 0 0 0 auto;
+    object-fit: cover;
+    object-position: none;
+    height: auto;
+    width: auto;
+    overflow: auto;
+
+    /* max-height: 600px; */
+    /* margin: 0 0 0 auto; */
+  }
+  .icons {
+    justify-content: flex-start;
+    margin-left: -10px;
+    gap: 1rem;
+  }
+}
