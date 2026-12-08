@@ -607,6 +607,20 @@
           height: auto;
         }
       }
+      /* touch screens and phones can't hover: show each project's image under its text */
+      @media (hover: none), (max-width: 860px) {
+        .row .thumb {
+          display: block;
+          position: static; /* back inside the row, no longer following the mouse */
+          grid-column: 2 / 3; /* same column as the title and description */
+          width: 100%;
+          max-width: 420px;
+          height: auto;
+          aspect-ratio: auto; /* show the whole image, uncropped */
+          margin-top: 16px;
+          box-shadow: none;
+        }
+      }
       /* ===== SLATE GREY + BLUE PALETTE ===== */
       :root {
         --bg: #1c1c1f; /* deep slate grey, tinted towards blue */
